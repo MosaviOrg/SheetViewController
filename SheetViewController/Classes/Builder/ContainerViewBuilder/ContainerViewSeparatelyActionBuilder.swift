@@ -29,13 +29,13 @@ class SeparatelyContainerConfigurationBuilder: ContainerConfigurationBuilder {
     case .center:
       var configuration = ContainerConfiguration.default
       configuration.innerActionSpacing = CGSize(width: 0, height: 8)
-      configuration.contentCornerRadius = 12
+//      configuration.contentCornerRadius = 12
       return configuration
     case .bottom:
       var configuration = ContainerConfiguration.default
       configuration.outerSpacing = CGSize(width: 8, height: 24)
       configuration.innerActionSpacing = CGSize(width: 0, height: 8)
-      configuration.contentCornerRadius = 12
+//      configuration.contentCornerRadius = 12
       return configuration
     }
   }
@@ -110,8 +110,9 @@ class ContainerCenterViewSeparatelyActionBuilder: ContainerViewBuilder {
   func create() -> ContainerView {
     let container = SheetContainerView(frame: .zero)
     parent.addSubview(container)
-    container.layer.cornerRadius = configuration.containerCornerRadius
-    container.layer.masksToBounds = true
+    container.containerCornerRadius = configuration.containerCornerRadius
+//    container.layer.cornerRadius = configuration.containerCornerRadius
+//    container.layer.masksToBounds = true
     container.translatesAutoresizingMaskIntoConstraints = false
 
     container.rightAnchor.constraint(
@@ -179,8 +180,9 @@ class ContainerBottomViewSeparatelyActionBuilder: ContainerViewBuilder {
   func create() -> ContainerView {
     let container = SheetContainerView(frame: .zero)
     parent.addSubview(container)
-    container.layer.cornerRadius = configuration.containerCornerRadius
-    container.layer.masksToBounds = true
+    container.containerCornerRadius = configuration.containerCornerRadius
+//    container.layer.cornerRadius = configuration.containerCornerRadius
+//    container.layer.masksToBounds = true
     container.translatesAutoresizingMaskIntoConstraints = false
     
     container.rightAnchor.constraint(
